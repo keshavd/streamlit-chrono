@@ -26,8 +26,17 @@ milestones = [
     },
 ]
 
+dark_mode = st.context.theme.type == "dark"
+timeline_theme = {
+    "primary": "#60a5fa" if dark_mode else "#2563eb",
+    "secondary": "#1e3a8a" if dark_mode else "#dbeafe",
+    "titleColor": "#f1f5f9" if dark_mode else "#172554",
+    "titleColorActive": "#eff6ff" if dark_mode else "#172554",
+}
+
 selected = chrono(
     items=milestones,
+    chrono_theme=timeline_theme,
     card_less=False,
     disable_click_on_circle=False,
     hide_controls=False,
