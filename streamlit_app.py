@@ -1,0 +1,41 @@
+import streamlit as st
+from streamlit_chrono import chrono
+
+st.set_page_config(page_title="Project timeline", layout="wide")
+st.title("Project timeline")
+st.write("Select a milestone to see what the timeline sends back to Streamlit.")
+
+milestones = [
+    {
+        "title": "January",
+        "cardTitle": "Kickoff",
+        "cardSubtitle": "Planning",
+        "cardDetailedText": "Agree on the project scope and assign owners.",
+    },
+    {
+        "title": "February",
+        "cardTitle": "Prototype",
+        "cardSubtitle": "Build and review",
+        "cardDetailedText": "Test the first working version and gather feedback.",
+    },
+    {
+        "title": "March",
+        "cardTitle": "Launch",
+        "cardSubtitle": "Release",
+        "cardDetailedText": "Publish the release and share it with users.",
+    },
+]
+
+selected = chrono(
+    items=milestones,
+    card_less=False,
+    disable_click_on_circle=False,
+    hide_controls=False,
+    key="project-timeline",
+)
+
+st.subheader("Selected milestone")
+if selected is None:
+    st.info("Choose a point on the timeline to see its data here.")
+else:
+    st.json(selected)
