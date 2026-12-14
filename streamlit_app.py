@@ -1,7 +1,7 @@
 import streamlit as st
 from streamlit_chrono import chrono
 
-st.set_page_config(page_title="Project timeline", layout="wide")
+st.set_page_config(page_title="Project timeline", layout="centered")
 st.title("Project timeline")
 st.write("Select a milestone to see what the timeline sends back to Streamlit.")
 
@@ -34,14 +34,17 @@ timeline_theme = {
     "titleColorActive": "#eff6ff" if dark_mode else "#172554",
 }
 
-selected = chrono(
-    items=milestones,
-    chrono_theme=timeline_theme,
-    card_less=False,
-    disable_click_on_circle=False,
-    hide_controls=False,
-    key="project-timeline",
-)
+timeline = st.container(horizontal_alignment="center")
+with timeline.container(width=330):
+    selected = chrono(
+        items=milestones,
+        chrono_theme=timeline_theme,
+        card_less=False,
+        card_width=320,
+        disable_click_on_circle=False,
+        hide_controls=False,
+        key="project-timeline",
+    )
 
 st.subheader("Selected milestone")
 if selected is None:
