@@ -44,3 +44,7 @@ The [example app](https://github.com/keshavd/streamlit-chrono/blob/main/streamli
 ```bash
 streamlit run streamlit_app.py
 ```
+
+## Deploy the example
+
+In [Streamlit Community Cloud](https://share.streamlit.io/), create an app from `keshavd/streamlit-chrono` on branch `main` and set the file path to `streamlit_app.py`. Community Cloud installs the dependencies from `requirements.txt` and gives the app a public `streamlit.app` URL.
