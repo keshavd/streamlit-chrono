@@ -1,0 +1,2 @@
+streamlit==1.68.0
+streamlit-chrono==0.0.2
