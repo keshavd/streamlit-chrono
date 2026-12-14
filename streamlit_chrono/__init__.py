@@ -1,4 +1,6 @@
-import os
+import sys
+from pathlib import Path
+
 import streamlit.components.v1 as components
 
 # Create a _RELEASE constant. We'll set this to False while we're developing
@@ -33,10 +35,16 @@ else:
     # When we're distributing a production version of the component, we'll
     # replace the `url` param with `path`, and point it to the component's
     # build directory:
-    parent_dir = os.path.dirname(os.path.abspath(__file__))
-    build_dir = os.path.join(parent_dir, "frontend/build")
-    print(build_dir)
-    _component_func = components.declare_component("streamlit_chrono", path=build_dir)
+    build_dir = Path(__file__).resolve().parent / "frontend" / "build"
+    if not (build_dir / "index.html").is_file():
+        # A source checkout can shadow a wheel that contains the built frontend.
+        for entry in sys.path:
+            installed_build = Path(entry).resolve() / "streamlit_chrono" / "frontend" / "build"
+            if (installed_build / "index.html").is_file():
+                build_dir = installed_build
+                break
+
+    _component_func = components.declare_component("streamlit_chrono", path=str(build_dir))
 
 
 # Create a wrapper function for the component. This is an optional
