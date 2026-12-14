@@ -1,8 +1,16 @@
 # Streamlit Chrono
 
 [![PyPI](https://img.shields.io/pypi/v/streamlit-chrono)](https://pypi.org/project/streamlit-chrono/)
+[![Python ≥3.7](https://img.shields.io/badge/python-%3E%3D3.7-blue)](https://pypi.org/project/streamlit-chrono/)
+[![Total Downloads](https://api.pepy.tech/badge/streamlit-chrono)](https://pepy.tech/projects/streamlit-chrono)
+[![Monthly Downloads](https://img.shields.io/pypi/dm/streamlit-chrono)](https://pypistats.org/packages/streamlit-chrono)
+[![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+[![Star me](https://img.shields.io/github/stars/keshavd/streamlit-chrono?style=social&label=Star%20me)](https://github.com/keshavd/streamlit-chrono)
+[![Fork me](https://img.shields.io/github/forks/keshavd/streamlit-chrono?style=social&label=Fork%20me)](https://github.com/keshavd/streamlit-chrono/fork)
 
 Add interactive horizontal timelines to Streamlit apps with [React Chrono](https://github.com/prabhuignoto/react-chrono). Use timeline cards to describe milestones and read the selected item back in Python.
+
+[Try the live demo](https://st-chrono.streamlit.app)
 
 ## Install
 
